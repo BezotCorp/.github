@@ -25,6 +25,18 @@ Open source is an important part of our ecosystem, but not an exclusive model. O
 
 Innovation should not be reserved for a few. Everyone should have the opportunity to participate in it.
 
+### Intellectual Property
+
+Unless expressly stated otherwise, the intellectual property rights held in projects hosted within this organization belong to Rémi Bezot, operating as BezotCorp, subject to applicable licenses and third-party rights.
+
+Hosting a project within this organization does not imply that its intellectual property belongs to the company.
+
+The following list identifies the projects whose intellectual property rights are held by BezotCorp as a legal entity distinct from its founder.
+
+#### Projects Owned by BezotCorp
+
+*No projects currently listed.*
+
 ---
 
 ## Français — Notre vision
@@ -51,6 +63,18 @@ Nous privilégions l'indépendance technologique, l'interopérabilité, le parta
 L'open source occupe une place importante dans notre écosystème, sans constituer un modèle exclusif. Nos projets peuvent être ouverts, privés ou commerciaux, selon leur vocation.
 
 L'innovation ne devrait pas être réservée à quelques-uns. Chacun devrait pouvoir y prendre part.
+
+### Propriété intellectuelle
+
+Sauf indication expresse contraire, les droits de propriété intellectuelle détenus sur les projets hébergés au sein de cette organisation appartiennent à Rémi Bezot, exerçant sous le nom BezotCorp, sous réserve des licences applicables et des droits des tiers.
+
+L'hébergement d'un projet au sein de cette organisation n'implique pas que sa propriété intellectuelle appartienne à la société.
+
+La liste ci-dessous identifie les projets dont les droits de propriété intellectuelle sont détenus par BezotCorp en tant que personne morale distincte de son fondateur.
+
+#### Projets appartenant à BezotCorp
+
+*Aucun projet actuellement répertorié.*
 
 ---
 
