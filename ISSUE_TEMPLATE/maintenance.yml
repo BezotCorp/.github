@@ -1,0 +1,24 @@
+name: Maintenance
+description: Propose maintenance or refactoring
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the maintenance work and its purpose.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Identify affected components and constraints.
+    validations:
+      required: false
+  - type: textarea
+    id: breaking
+    attributes:
+      label: Breaking changes
+      description: Describe potential compatibility impacts.
+    validations:
+      required: false
