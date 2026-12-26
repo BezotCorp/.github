@@ -22,13 +22,6 @@ body:
       description: Describe how completion will be assessed.
     validations:
       required: true
-  - type: textarea
-    id: related
-    attributes:
-      label: Related issues
-      description: List relevant issues when available.
-    validations:
-      required: false
   - type: input
     id: hierarchy
     attributes:
