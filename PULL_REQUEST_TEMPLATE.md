@@ -36,3 +36,11 @@ This pull request merges the `<head-branch>` branch into `<base-branch>` and sum
 
 <!-- Invariant: list only non-empty categories below. -->
 - No significant items detected.
+
+### Contributors
+
+<!-- Record significant human and AI contributions. Keep earlier contributions when corrected or replaced. Use Human for human model and reasoning, and Unknown for unverified AI metadata. See https://github.com/BezotCorp/.github/blob/main/docs/contribution-attribution.md -->
+
+| Contributor | Model | Reasoning | Contributions |
+| --- | --- | --- | --- |
+| | | | |

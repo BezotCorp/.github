@@ -29,3 +29,11 @@ body:
       description: Provide relevant versions and environment details.
     validations:
       required: false
+  - type: input
+    id: hierarchy
+    attributes:
+      label: Hierarchy
+      description: "Use Parent: none, Parent: base, Parent: epic, Parent: reference, or Parent: #<number>."
+      value: "Parent: none"
+    validations:
+      required: true
