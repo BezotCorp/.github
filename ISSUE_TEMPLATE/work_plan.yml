@@ -1,0 +1,39 @@
+name: Work plan
+description: Define a reference plan from which operational issues may be derived
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: Describe the objective of the plan.
+    validations:
+      required: true
+  - type: textarea
+    id: work_plan
+    attributes:
+      label: Work plan
+      description: Describe the work to be derived into operational issues.
+    validations:
+      required: true
+  - type: textarea
+    id: completion
+    attributes:
+      label: Completion criteria
+      description: Describe how completion will be assessed.
+    validations:
+      required: true
+  - type: textarea
+    id: related
+    attributes:
+      label: Related issues
+      description: List relevant issues when available.
+    validations:
+      required: false
+  - type: input
+    id: hierarchy
+    attributes:
+      label: Hierarchy
+      description: "Use Parent: none, Parent: base, Parent: epic, Parent: reference, or Parent: #<number>."
+      value: "Parent: reference"
+    validations:
+      required: true
