@@ -1,0 +1,93 @@
+name: Refresh PR CI status
+
+on:
+  workflow_call:
+    inputs:
+      ci-workflow:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+  checks: read
+  statuses: read
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh CI status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_WORKFLOW: ${{ inputs.ci-workflow }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          workflow = os.environ["CI_WORKFLOW"]
+          with open(os.environ["GITHUB_EVENT_PATH"]) as source:
+              event = json.load(source)
+
+          def gh(*args):
+              return json.loads(subprocess.check_output(["gh", *args], text=True))
+
+          def api(path):
+              return gh("api", path)
+
+          def status(pr):
+              runs = api(f"repos/{repo}/actions/workflows/{workflow}/runs?event=pull_request&head_sha={pr['head']['sha']}&per_page=100")
+              candidates = [
+                  run for run in runs["workflow_runs"]
+                  if run["head_sha"] == pr["head"]["sha"]
+                  and run["head_repository"] is not None
+                  and run["head_repository"]["id"] == pr["head"]["repo"]["id"]
+                  and any(item["number"] == pr["number"] for item in run["pull_requests"])
+              ]
+              if not candidates:
+                  return "UNKNOWN ⚪"
+              run = max(candidates, key=lambda item: (item["run_number"], item["run_attempt"]))
+              if run["status"] != "completed":
+                  return "RUNNING ⏳"
+              if run["conclusion"] == "success":
+                  return "PASS ✅"
+              if run["conclusion"] in {"failure", "cancelled", "timed_out", "action_required", "startup_failure"}:
+                  return "FAIL ❌"
+              return "UNKNOWN ⚪"
+
+          if "pull_request" in event:
+              numbers = [event["pull_request"]["number"]]
+          elif "workflow_run" in event:
+              run = event["workflow_run"]
+              numbers = [item["number"] for item in run["pull_requests"]]
+          else:
+              numbers = [
+                  pr["number"]
+                  for page in gh("api", "--paginate", "--slurp", f"repos/{repo}/pulls?state=open&per_page=100")
+                  for pr in page
+              ]
+
+          for number in set(numbers):
+              endpoint = f"repos/{repo}/pulls/{number}"
+              pr = api(endpoint)
+              if pr["state"] != "open" or pr["head"]["repo"] is None:
+                  continue
+              value = status(pr)
+              latest = api(endpoint)
+              if latest["state"] != "open" or latest["head"]["sha"] != pr["head"]["sha"] or latest["base"]["sha"] != pr["base"]["sha"]:
+                  continue
+              body = latest["body"] or ""
+              section = re.search(r"(?m)^### Validation Gate\r?$[\s\S]*?(?=^#{1,3} |\Z)", body)
+              if not section:
+                  continue
+              updated, count = re.subn(r"(?m)^- CI:[^\r\n]*", "- CI: " + value, section.group(), count=1)
+              if count and updated != section.group():
+                  new_body = body[:section.start()] + updated + body[section.end():]
+                  gh("api", "--method", "PATCH", endpoint, "-f", "body=" + new_body)
+          PY
