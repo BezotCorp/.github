@@ -1,19 +1,38 @@
-## Description
+### Description
 
-<!-- Describe the purpose and scope of this pull request. -->
+This pull request merges the `<head-branch>` branch into `<base-branch>` and summarizes merged pull requests and resolved issues.
 
-## Validation Gate
+<!-- Invariant: keep this sentence structure aligned with the generator script. -->
 
-<!-- Report validation requirements and breaking changes. -->
+### Validation Gate
 
-### Breaking Changes
+<!-- Generated/updated by automation when available. -->
+- CI: UNKNOWN ⚪
+- No breaking change
 
-None.
+### Issue Outcomes
 
-## Issue Outcomes
+#### Category 1: Issues Without Conflicts
 
-<!-- List resolved or reopened issues, when applicable. -->
+##### Closes/Fixes
 
-## Key Changes
+- No resolved issues detected via GitHub references or PR body keywords.
 
-<!-- List the main changes introduced by this pull request. -->
+##### Reopened
+
+- No reopened issues detected.
+
+#### Category 2: Issues With Conflicts
+
+##### Auto-resolved
+
+- No auto-resolved directive conflicts.
+
+##### Not resolved
+
+- No unresolved directive conflicts.
+
+### Key Changes
+
+<!-- Invariant: list only non-empty categories below. -->
+- No significant items detected.
