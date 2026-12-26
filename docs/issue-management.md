@@ -52,7 +52,7 @@ An operational issue derived from issue 68 declares:
 Parent: #68
 ```
 
-A reference is an actual parent issue, not merely a textual reference. GitHub native parent-child relationships should represent the declared hierarchy.
+A reference is an actual parent issue, not merely a textual reference. GitHub native parent-child relationships represent the declared hierarchy. Do not duplicate these relationships in a separate Related issues section.
 
 Changing an issue's status does not change its hierarchy.
 
@@ -80,7 +80,6 @@ A work plan contains the following sections:
 - Objective.
 - Work plan.
 - Completion criteria.
-- Related issues.
 - Hierarchy.
 
 Operational issues derived from a plan use the appropriate issue template and declare their parent in the Hierarchy section. Parent and child issues retain independent statuses and classifications.
