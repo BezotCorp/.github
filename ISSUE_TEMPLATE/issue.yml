@@ -1,18 +1,25 @@
-name: Maintenance
-description: Propose maintenance or refactoring
+name: Issue
+description: Define operational work
 body:
   - type: textarea
     id: description
     attributes:
       label: Description
-      description: Describe the maintenance work and its purpose.
+      description: Describe the work and its purpose.
     validations:
       required: true
   - type: textarea
     id: scope
     attributes:
       label: Scope
-      description: Identify affected components and constraints.
+      description: Identify affected components and the boundaries of the work.
+    validations:
+      required: false
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements
+      description: Describe the expected outcomes, behavior and constraints.
     validations:
       required: false
   - type: textarea

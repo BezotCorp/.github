@@ -1,17 +1,17 @@
-name: Work plan
-description: Define a reference plan from which operational issues may be derived
+name: Backlog / TODO
+description: Organize existing or potential work from which operational issues may be derived
 body:
   - type: textarea
     id: objective
     attributes:
       label: Objective
-      description: Describe the objective of the plan.
+      description: Describe the objective of the planned work.
     validations:
       required: true
   - type: textarea
-    id: work_plan
+    id: backlog_todo
     attributes:
-      label: Work plan
+      label: Backlog / TODO
       description: Describe the work to be derived into operational issues.
     validations:
       required: true

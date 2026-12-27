@@ -5,17 +5,17 @@ This document defines the common issue management conventions for BezotCorp repo
 ## Independent concerns
 
 - Status: the current state of work.
-- Nature: the purpose of an issue, expressed through its template.
+- Nature: the purpose of an issue, independent of the template used.
 - Hierarchy: the relationship between issues.
 - Classification: the functional domains concerned by an issue.
 
 GitHub native statuses, including Backlog and Todo, describe the state of work, not its nature or hierarchy.
 
-## Issue nature
+## Issue templates
 
-Operational issues describe identifiable work, such as bug fixes, feature requests or maintenance.
-
-Work plans describe existing or potential work from which operational issues may be derived, including before those issues exist.
+- Bug report: report unexpected behavior with reproduction steps and expected behavior.
+- Issue: define operational work, including new functionality, maintenance and refactoring, using Description, Scope, Requirements, Breaking changes and Hierarchy.
+- Backlog / TODO: organize existing or potential work from which operational issues may be derived, including before those issues exist.
 
 ## Hierarchy
 
@@ -31,14 +31,14 @@ Parent: none
 | `none` | Independent issue without a parent. |
 | `base` | Root issue from which a cascade of issues originates. |
 | `epic` | Large undertaking composed of multiple issues. |
-| `reference` | Reference work plan from which operational issues may be derived. |
+| `reference` | Reference Backlog / TODO issue from which operational issues may be derived. |
 | `#<number>` | Issue attached to the identified direct parent. |
 
 Use lowercase canonical values.
 
 A base issue originates a cascade of work. An epic groups the work required to achieve an overall objective. A reference provides a plan from which operational work is derived.
 
-Work plans maintained in Backlog or Todo use `Parent: reference` when they serve as the origin of operational issues.
+Backlog / TODO issues maintained in Backlog or Todo use `Parent: reference` when they serve as the origin of operational issues.
 
 ```markdown
 ## Hierarchy
@@ -73,12 +73,12 @@ An issue may concern multiple domains and subdomains. Assign the corresponding d
 
 Classification is independent of status, nature and hierarchy.
 
-## Work plans
+## Backlog / TODO
 
-A work plan contains the following sections:
+A Backlog / TODO issue contains the following sections:
 
 - Objective.
-- Work plan.
+- Backlog / TODO.
 - Completion criteria.
 - Hierarchy.
 
