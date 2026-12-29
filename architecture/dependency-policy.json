@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "scope": "BezotCorp internal libraries",
+  "levels": {
+    "0": {
+      "name": "autonomous mechanisms",
+      "responsibility": "Generic elementary technical operations independent of other L0 libraries."
+    },
+    "1": {
+      "name": "generic composition",
+      "responsibility": "Meaningful abstraction or composition of one or more L0 mechanisms."
+    },
+    "-1": {
+      "name": "standard infrastructure",
+      "responsibility": "Fundamental computing primitives, including language standard facilities and focused BezotCorp alternatives."
+    }
+  },
+  "dependency_rules": {
+    "standard_infrastructure_access": "allowed_from_all_levels",
+    "upward": "forbidden",
+    "same_level": "forbidden_by_default",
+    "adjacent_lower": "allowed",
+    "skip_lower": "allowed_only_when_no_suitable_intermediate_abstraction_exists",
+    "cycles": "forbidden",
+    "exceptions_require_documented_approval": true
+  },
+  "skip_review": {
+    "require_justification": true,
+    "review_when_intermediate_abstraction_becomes_available": true,
+    "missing_abstraction_issue": "consider_when_meaningful"
+  },
+  "exceptions": []
+}
